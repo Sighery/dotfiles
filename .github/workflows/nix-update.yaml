@@ -21,7 +21,7 @@ jobs:
           fetch-depth: 0
 
       - name: Install Nix
-        uses: nixbuild/nix-quick-install-action@9f63be77f412a248c9d9a65a4c82cf066cdf8f0c #v35
+        uses: nixbuild/nix-quick-install-action@e0ea8f6061c766e5c1d927cea8be769a1c5108a9 #v36
 
       - name: Update
         uses: gepbird/nix-update-action@ef2bd6bf79cd36d23bf03267e210c9e5c2f5626f # v3.1.3
