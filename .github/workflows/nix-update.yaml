@@ -24,7 +24,7 @@ jobs:
         uses: nixbuild/nix-quick-install-action@9f63be77f412a248c9d9a65a4c82cf066cdf8f0c #v35
 
       - name: Update
-        uses: gepbird/nix-update-action@8e91c9bd11e4269d1df1c49cc2ff35471334e346 # v3.1.2
+        uses: gepbird/nix-update-action@ef2bd6bf79cd36d23bf03267e210c9e5c2f5626f # v3.1.3
         with:
           pr-reviewers: Sighery
           # Exclude packages that are local
