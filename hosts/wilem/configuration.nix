@@ -29,6 +29,8 @@
   programs.neovim.withPython3 = false;
   programs.neovim.withNodeJs = false;
 
+  documentation.enable = false;
+
   environment.systemPackages = with pkgs; [
     rrsync
     gitMinimal
