@@ -7,11 +7,9 @@
 {
   programs.rofi = {
     enable = true;
-    pass.enable = true;
 
-    cycle = true;
-
-    extraConfig = {
+    settings = {
+      cycle = true;
       modi = "combi,window,run,drun,ssh,keys";
       terminal = "rofi-sensible-terminal";
       "combi-modi" = "drun,run";

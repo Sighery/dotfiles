@@ -70,7 +70,6 @@ in
 
     extraModules = [
       self.outputs.nixosModules.goaccess
-      self.outputs.nixosModules.syncthing-relay
     ];
   };
 

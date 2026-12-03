@@ -5,6 +5,7 @@ pkg: builtins.elem (lib.getName pkg) [
   "spotify-unwrapped"
   "steam-unwrapped"
   "discord"
+  "discord-unwrapped"
   "plexmediaserver"
   "davinci-resolve"
   "davinci-resolve-studio"

@@ -299,7 +299,7 @@ in
         "${lib.toUpper secrets.wilem.acme.provider}_API_SECRET_FILE" =
           config.sops.secrets."${secrets.wilem.acme.provider}/api-secret".path;
       };
-      dnsPropagationCheck = true;
+      dnsAuthoritativePropagationCheck = true;
     };
   };
 

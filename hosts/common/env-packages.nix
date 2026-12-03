@@ -32,7 +32,6 @@
     kdePackages.dolphin-plugins
     kdePackages.kio-extras
     kdePackages.kio-fuse
-    jmtpfs
     lxmenu-data
     shared-mime-info
     docker
@@ -54,8 +53,6 @@
     keepassxc
     pavucontrol
     ncpamixer
-    rofi
-    rofi-pass
     khal
     playerctl
     gdb

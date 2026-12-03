@@ -2,10 +2,10 @@
   description = "NixOS Configuration flake";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
+    nixpkgs-unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
     home-manager = {
-      url = "github:Sighery/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     sops-nix = {
@@ -17,7 +17,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     ncro = {
-      url = "github:manic-systems/ncro/v2.4.0";
+      url = "github:manic-systems/ncro";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     vsc-go-away-llms = {

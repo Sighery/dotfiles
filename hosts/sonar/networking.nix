@@ -4,11 +4,6 @@
   sops.secrets."networkmanager/wifi/work_ssid" = { };
   sops.secrets."networkmanager/wifi/work_psk" = { };
 
-  sops.secrets."networkmanager/vpn/l2tp/gateway" = { };
-  sops.secrets."networkmanager/vpn/l2tp/user" = { };
-  sops.secrets."networkmanager/vpn/l2tp/password" = { };
-  sops.secrets."networkmanager/vpn/l2tp/ipsec_psk" = { };
-
   sops.secrets."networkmanager/vpn/openvpn/remote" = { };
   sops.secrets."networkmanager/vpn/openvpn/username" = { };
   sops.secrets."networkmanager/vpn/openvpn/cert_pass" = { };
@@ -19,20 +14,12 @@
   sops.secrets."networkmanager/vpn/openvpn/key" = { };
 
   networking.networkmanager.plugins = with pkgs; [
-    networkmanager-fortisslvpn
-    networkmanager-l2tp
-    networkmanager-strongswan
     networkmanager-openvpn
   ];
 
   networking.networkmanager.ensureProfiles.environmentFiles = [
     config.sops.secrets."networkmanager/wifi/work_ssid".path
     config.sops.secrets."networkmanager/wifi/work_psk".path
-
-    config.sops.secrets."networkmanager/vpn/l2tp/gateway".path
-    config.sops.secrets."networkmanager/vpn/l2tp/user".path
-    config.sops.secrets."networkmanager/vpn/l2tp/password".path
-    config.sops.secrets."networkmanager/vpn/l2tp/ipsec_psk".path
 
     config.sops.secrets."networkmanager/vpn/openvpn/remote".path
     config.sops.secrets."networkmanager/vpn/openvpn/username".path
@@ -66,40 +53,6 @@
       addr-gen-mode = "stable-privacy";
     };
   };
-
-  networking.networkmanager.ensureProfiles.profiles."Work L2TP" =
-    lib.recursiveUpdate secrets.sonar.nm_config.work_l2tp {
-      connection = {
-        id = "work_l2tp";
-        type = "vpn";
-        permissions = "user:sighery:;";
-        autoconnect = false;
-      };
-      ipv4 = {
-        method = "auto";
-        never-default = true;
-      };
-      ipv6 = {
-        method = "disabled";
-      };
-      vpn = {
-        gateway = "$L2TP_GATEWAY";
-        ipsec-enabled = "yes";
-        ipsec-psk-flags = "0";
-        machine-auth-type = "psk";
-        machine-certpass-flags = "0";
-        mru = "1400";
-        mtu = "1400";
-        password-flags = "0";
-        service-type = "org.freedesktop.NetworkManager.l2tp";
-        user = "$L2TP_USER";
-        user-auth-type = "password";
-      };
-      vpn-secrets = {
-        password = "$L2TP_PASSWORD";
-        ipsec-psk = "$L2TP_IPSEC_PSK";
-      };
-    };
 
   networking.networkmanager.ensureProfiles.profiles."Work OpenVPN" =
     lib.recursiveUpdate secrets.sonar.nm_config.work_openvpn {
@@ -139,9 +92,4 @@
         password = "$OPENVPN_PASSWORD";
       };
     };
-
-  # TODO: Remove after I fully switch to OpenVPN?
-  nixpkgs.config.permittedInsecurePackages = [
-    "NetworkManager-fortisslvpn-gnome-1.4.0"
-  ];
 }
