@@ -27,7 +27,7 @@ in
 
         startBrowser = false;
 
-        globalAnnounceEnabled = true;
+        globalAnnounceEnabled = false;
         localAnnounceEnabled = true;
 
         listenAddresses =
