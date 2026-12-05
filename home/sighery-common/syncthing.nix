@@ -4,8 +4,6 @@ let
   hostname = osConfig.networking.hostName;
 in
 {
-  home.file."${secrets.syncthing.keepass_path}/.keep".text = "";
-
   services.syncthing = {
     enable = true;
 
