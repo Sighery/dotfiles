@@ -1,7 +1,10 @@
 { config, lib, pkgs, ... }:
 
 let
-  antislop-settings = lib.importJSON "${pkgs.vsc-go-away-llms}/settings.json";
+  # TODO: For some reason 1.143 keeps trying to remove this attribute
+  antislop-settings = builtins.removeAttrs
+    (lib.importJSON "${pkgs.vsc-go-away-llms}/settings.json")
+    [ "chat.sendElementsToChat.attachImages" ];
 in
 {
   programs.vscodium = {
