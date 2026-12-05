@@ -8,12 +8,12 @@ in
     {
       url = "http://${secrets.home_lan.loxez_eth}:${nix-serve-port}";
       priority = 50;
-      public_key = "loxez-1:1QnDu4loeqB2JFJnd0LXd8kC7mUsGs5/kyh46ewsGi8=";
+      public_key = "loxez-2:KiEo0SMiq3GuZQUunsjAUkhdyHh/YW7gOFqCSqvEcN4=";
     }
     {
       url = "http://${secrets.home_lan.tiber_wlp}:${nix-serve-port}";
       priority = 51;
-      public_key = "tiber-1:Cz3/k22utsZZo/AngatA1V4JhyUww3oAK1rtg+CxjPU=";
+      public_key = "tiber-2:DMCVLVmsCXa2axNgyt8cjl4+SRl/5rGBer9jLJH4mog=";
     }
   ];
 }
