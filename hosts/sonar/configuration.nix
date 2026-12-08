@@ -1,4 +1,4 @@
-{ config, lib, pkgs, inputs, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   imports = [
@@ -50,6 +50,14 @@
     touchpad = {
       accelProfile = "flat";
       accelSpeed = "0.55";
+    };
+  };
+
+  services.tlp = {
+    enable = true;
+    settings = {
+      START_CHARGE_THRESH_BAT0 = 50;
+      STOP_CHARGE_THRESH_BAT0 = 75;
     };
   };
 
