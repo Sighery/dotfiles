@@ -74,6 +74,7 @@
       update_check_interval = 0;
       kitty_mod = "ctrl+shift";
       enabled_layouts = "vertical,fat,grid,horizontal,stack,tall";
+      momentum_scroll = 0;
     };
 
     keybindings = {
