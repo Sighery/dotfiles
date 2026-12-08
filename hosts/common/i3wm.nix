@@ -11,6 +11,7 @@
     };
 
     desktopManager.xterm.enable = false;
+    excludePackages = [ pkgs.xterm ];
 
     windowManager.i3 = {
       enable = true;
