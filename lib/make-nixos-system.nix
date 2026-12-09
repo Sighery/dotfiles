@@ -51,9 +51,6 @@ nixpkgs.lib.nixosSystem {
     {
       home-manager.useGlobalPkgs = true;
       home-manager.useUserPackages = true;
-      home-manager.sharedModules = [
-        sops-nix.homeManagerModules.sops
-      ];
       home-manager.extraSpecialArgs = { inherit secrets; };
 
       home-manager.users.sighery = ../home/sighery-${hostname}/main.nix;
