@@ -215,6 +215,8 @@ in
 
       "vim.smartRelativeLine" = true;
 
+      "cSpell.blockCheckingWhenTextChunkSizeGreaterThan" = 10000;
+
       # Generic rulers
       "workbench.colorCustomizations" = {
         "editorRuler.foreground" = "#FF4081";
