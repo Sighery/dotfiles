@@ -37,7 +37,7 @@
         window = {
           titlebar = false;
           border = 1;
-          hideEdgeBorders = "none";
+          hideEdgeBorders = "both";
         };
 
         focus = {
@@ -107,13 +107,6 @@
               class = "Spotify";
             }
           ];
-        };
-
-        gaps = {
-          smartBorders = "on";
-          smartGaps = true;
-          inner = 1;
-          outer = 0;
         };
 
         keybindings = {
