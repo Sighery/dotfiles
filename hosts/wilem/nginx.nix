@@ -105,6 +105,13 @@ let
       "~*1" 1;
     }
   '';
+
+  infinite-cache = {
+    extraConfig = ''
+      expires 1y;
+      add_header Cache-Control "public, immutable" always;
+    '';
+  };
 in
 {
   systemd.tmpfiles.settings."10-rincon" = {
@@ -147,10 +154,20 @@ in
       root = "/var/www/rincon";
       default = true;
 
+      locations = {
+        # These are fingerprinted/unchangeable so fine to have a very long cache
+        "/css/" = infinite-cache;
+        "/fonts/" = infinite-cache;
+        "~* \\.(jpg|jpeg|png|gif|webp|mp4|webm)$" = infinite-cache;
+      };
+
       extraConfig = ''
         include ${nginx-301-redirects};
         if ($is_attack_method) { return 444; }
         if ($block_request) { return 444; }
+
+        # Default revalidate for non-fingerprinted resources
+        add_header Cache-Control "no-cache" always;
       '';
     };
 
