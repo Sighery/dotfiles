@@ -159,6 +159,11 @@ in
         "/css/" = infinite-cache;
         "/fonts/" = infinite-cache;
         "~* \\.(jpg|jpeg|png|gif|webp|mp4|webm)$" = infinite-cache;
+
+        # Explicit Content-Type for the RSS feed
+        "= /index.xml".extraConfig = ''
+          types { } default_type "application/rss+xml; charset=UTF-8";
+        '';
       };
 
       extraConfig = ''
