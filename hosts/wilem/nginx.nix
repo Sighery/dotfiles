@@ -317,11 +317,11 @@ in
           config.sops.secrets."${secrets.wilem.acme.provider}/api-secret".path;
       };
       dnsAuthoritativePropagationCheck = true;
+      group = config.services.nginx.group;
     };
   };
 
   users.users.nginx.extraGroups = [
-    "acme"
     "rincon"
     "goaccess"
   ];
