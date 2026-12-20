@@ -1,5 +1,18 @@
-{ pkgs, lib, secrets, ... }:
+{ pkgs, lib, config, secrets, ... }:
 
+let
+  acceptedPubkeyAlgorithms = [
+    "ssh-mldsa44-ed25519"
+    "ecdsa-sha2-nistp384"
+    "ssh-rsa"
+  ];
+  acceptedHostKeyAlgorithms = acceptedPubkeyAlgorithms;
+  acceptedKexAlgorithms = [
+    "mlkem768x25519-sha256"
+    "sntrup761x25519-sha512"
+    "sntrup761x25519-sha512@openssh.com"
+  ];
+in
 {
   services.openssh = {
     enable = true;
@@ -31,15 +44,21 @@
       PermitRootLogin = "no";
 
       # TODO: Remove once Nixpkgs gets rid of curve25519 KEX
-      KexAlgorithms = lib.mkForce [
-        "mlkem768x25519-sha256"
-        "sntrup761x25519-sha512"
-        "sntrup761x25519-sha512@openssh.com"
-      ];
+      KexAlgorithms = lib.mkForce acceptedKexAlgorithms;
+      HostKeyAlgorithms = lib.strings.join "," acceptedHostKeyAlgorithms;
+      PubkeyAcceptedAlgorithms = lib.strings.join "," acceptedPubkeyAlgorithms;
+
+      TrustedUserCAKeys = "none";
+      HostbasedAuthentication = "no";
     };
   };
 
   programs.ssh = {
+    pubkeyAcceptedKeyTypes = acceptedPubkeyAlgorithms;
+    hostKeyAlgorithms = acceptedHostKeyAlgorithms;
+    macs = config.services.openssh.settings.Macs;
+    ciphers = config.services.openssh.settings.Ciphers;
+
     # knownHosts won't work since you can't add multiple keys per host
     knownHostsFiles = [
       # https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints
