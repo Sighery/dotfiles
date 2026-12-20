@@ -82,6 +82,9 @@ in
       '')
 
       (pkgs.writeText "sighery.com" secrets.wilem.ssh.publicKeys)
+      (pkgs.writeText "loxez" secrets.loxez.ssh.publicKeys)
+      (pkgs.writeText "tiber" secrets.tiber.ssh.publicKeys)
+      (pkgs.writeText "sonar" secrets.sonar.ssh.publicKeys)
     ];
   };
 }
