@@ -7,8 +7,6 @@
 
     packages = with pkgs; [
       fantasque-sans-mono
-      noto-fonts-cjk-sans
-      noto-fonts-cjk-serif
     ];
 
     fontconfig.enable = true;
