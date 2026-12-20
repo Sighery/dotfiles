@@ -23,7 +23,7 @@ in
     settings = {
       "github.com" = {
         user = secrets.git.github.personal_email;
-        identityFile = "~/.ssh/${hostname}_github";
+        identityFile = "~/.ssh/github_${hostname}";
         identitiesOnly = true;
       };
       "gitlab.com" = {
@@ -33,7 +33,7 @@ in
       };
       "codeberg.org" = {
         user = secrets.git.codeberg.personal_email;
-        identityFile = "~/.ssh/${hostname}_codeberg";
+        identityFile = "~/.ssh/codeberg_${hostname}";
         identitiesOnly = true;
       };
 
@@ -62,6 +62,7 @@ in
         identityFile = "~/.ssh/loxez_sighery-${hostname}";
         identitiesOnly = true;
       };
+      "sonar" = secrets.sonar.ssh.lan_match_config hostname;
 
       "kpw5" = {
         user = "root";

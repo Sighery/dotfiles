@@ -101,11 +101,11 @@
     },
     "secrets": {
       "locked": {
-        "lastModified": 1797788230,
-        "narHash": "sha256-Jy/MI2g5QaZxFKppyRfj6i9oCYhf/qRrfFLIjOr1rlk=",
+        "lastModified": 1797789784,
+        "narHash": "sha256-G0BeaNnv0gZ72lW10bsZ2NctJo367V0P8O4aicEUq9o=",
         "owner": "Sighery",
         "repo": "dotfiles-secrets",
-        "rev": "972087b0896b118764c89271b9b87f34e7cfb25f",
+        "rev": "afb1b98935f8010455adc03811cb1db2ebdeadb3",
         "type": "github"
       },
       "original": {
