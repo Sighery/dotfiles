@@ -4,7 +4,7 @@ let
   acceptedPubkeyAlgorithms = [
     "ssh-mldsa44-ed25519"
     "ecdsa-sha2-nistp384"
-    "ssh-rsa"
+    "rsa-sha2-512"
   ];
   acceptedHostKeyAlgorithms = acceptedPubkeyAlgorithms;
   acceptedKexAlgorithms = [
